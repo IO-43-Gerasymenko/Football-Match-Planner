@@ -1,45 +1,72 @@
 # Football Match Planner
 
-Minimal football match planning app for a university project.
+Вебзастосунок для планування футбольних матчів, ведення списку гравців, стадіонів та складів на гру.
 
-## Stack
+Проєкт зроблено як навчальну систему за темою **«Футбол: планування проведення футбольних матчів»**. Основна ідея — дати менеджеру команди простий робочий інтерфейс: видно найближчі матчі, готовність до гри, склад, стадіон, кількість глядачів і результат.
 
-- Client: React, Vite, TypeScript
-- Server: Node.js, Express, TypeScript
-- Database: SQLite via better-sqlite3
+## Можливості
 
-## Scripts
+- додавання, редагування та видалення гравців;
+- зміна статусу гравця, стану здоров'я та зарплати;
+- додавання, редагування та видалення стадіонів;
+- зміна кількості місць і ціни одного місця;
+- додавання, редагування та видалення матчів;
+- вибір стадіону для матчу;
+- введення кількості глядачів і результату гри;
+- автоматичне визначення результату: перемога, поразка або нічия;
+- додавання та видалення гравців зі складу конкретного матчу;
+- пошук гравців, матчів і стадіонів;
+- фільтрація матчів за статусом;
+- сортування матчів за датою або результатом;
+- Dashboard з найближчим матчем і показником готовності.
+
+## Технології
+
+- Frontend: React, Vite, TypeScript
+- Backend: Node.js, Express, TypeScript
+- База даних: SQLite через `better-sqlite3`
+
+## Запуск
 
 ```bash
 npm install
 npm run dev
 ```
 
-Client runs on `http://localhost:5173`.
-API runs on `http://localhost:4000`.
+Після запуску:
 
-Health check:
+- клієнт: `http://localhost:5173`
+- API: `http://localhost:4000`
+
+Перевірка API:
 
 ```bash
 curl http://localhost:4000/api/health
 ```
 
-## API Draft
+## Структура
 
 ```txt
-GET    /api/players?search=
+client/   інтерфейс користувача
+server/   API, схема бази даних і початкові дані
+```
+
+SQLite-файл створюється автоматично в `server/data/` під час запуску сервера. Ця папка не додається в git.
+
+## Основні API-маршрути
+
+```txt
+GET    /api/players
 POST   /api/players
-GET    /api/players/:id
 PUT    /api/players/:id
 DELETE /api/players/:id
 
-GET    /api/stadiums?search=
+GET    /api/stadiums
 POST   /api/stadiums
-GET    /api/stadiums/:id
 PUT    /api/stadiums/:id
 DELETE /api/stadiums/:id
 
-GET    /api/matches?status=&search=&sort=date|result
+GET    /api/matches
 POST   /api/matches
 GET    /api/matches/:id
 PUT    /api/matches/:id
@@ -47,11 +74,4 @@ DELETE /api/matches/:id
 
 POST   /api/matches/:id/players
 DELETE /api/matches/:id/players/:playerId
-```
-
-## Project Shape
-
-```txt
-client/   React application
-server/   Express API and SQLite database layer
 ```
